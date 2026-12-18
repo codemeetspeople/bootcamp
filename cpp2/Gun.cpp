@@ -1,6 +1,6 @@
 #include <iostream>
 
-struct Gun {
+class Gun {
     private:
         std::string title;
         int capacity;
@@ -30,16 +30,12 @@ struct Gun {
         }
 
         void bang() {
-            if ( this->amount == 0 ) {
-                std::cout << "No ammo!" << std::endl;
-                return;
-            }
             this->amount -= 1;
             std::cout << "Bang!" << std::endl;
         }
 };
 
-std::ostream& operator<<(std::ostream& out, const struct Gun& gun) {
+std::ostream& operator<<(std::ostream& out, const class Gun& gun) {
     out << gun.getTitle() << " (" << gun.getCapacity() << "/";
     out << gun.getAmount() << ")";
 
@@ -47,12 +43,12 @@ std::ostream& operator<<(std::ostream& out, const struct Gun& gun) {
 }
 
 int main() {
-    struct Gun beretta("Beretta", 9, 0);
+    Gun beretta("Beretta", 9, 0);
 
     std::cout << beretta << std::endl;
     beretta.reload();
     std::cout << beretta << std::endl;
-    beretta.bang();
+    beretta.bang();    
     std::cout << beretta << std::endl;
     
     return 0;
